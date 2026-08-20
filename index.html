@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr" class="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romain Figaroli — Cybersécurité, Cloud, Systèmes & Réseaux</title>
+<meta name="description" content="Romain Figaroli — Alternant MSc Cybersécurité, Cloud, Systèmes & Réseaux à l'ESTIAM. HelpDesk & Access Management chez Intesa Sanpaolo Servitia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316324f'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='28' fill='white' text-anchor='middle'%3ERF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --page:#f4f6f8; --card:#ffffff; --ink:#1d2a38; --navy:#16324f; --navy-soft:#274b74;
+    --muted:#5c6b7a; --border:#e2e8ef; --chip:#f0f4f8; --shadow:0 1px 2px rgba(22,50,79,.06), 0 8px 24px rgba(22,50,79,.07);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html.en .fr{display:none!important}
+  html.fr .en{display:none!important}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--page);color:var(--ink);line-height:1.65;font-size:16px}
+  h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif}
+  a{color:var(--navy-soft);text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:Georgia,serif;font-size:1.15rem;font-weight:700;color:var(--navy);letter-spacing:.2px}
+  .brand span{color:var(--navy-soft)}
+  .nav-links{display:flex;gap:22px;align-items:center}
+  .nav-links a{font-size:.85rem;color:var(--muted);letter-spacing:.3px}
+  .nav-links a:hover{color:var(--navy)}
+  .lang{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-left:10px}
+  .lang button{border:0;background:#fff;color:var(--muted);font-size:.75rem;font-weight:600;padding:5px 10px;cursor:pointer;letter-spacing:.5px}
+  .lang button.active{background:var(--navy);color:#fff}
+
+  /* Hero */
+  .hero{background:var(--card);border-bottom:1px solid var(--border)}
+  .hero-in{display:flex;gap:48px;align-items:center;padding:72px 0 64px}
+  .hero-txt{flex:1;min-width:0}
+  .kicker{font-size:.78rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--navy-soft);font-weight:600;margin-bottom:14px}
+  .hero h1{font-size:3rem;color:var(--navy);line-height:1.12;margin-bottom:12px;font-weight:700}
+  .hero .role{font-size:1.22rem;color:var(--ink);margin-bottom:6px;font-weight:500}
+  .hero .sub{color:var(--muted);max-width:560px;margin-bottom:8px}
+  .hero .loc{font-size:.88rem;color:var(--muted);margin-bottom:26px}
+  .hero .loc svg{vertical-align:-2px;margin-right:5px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:6px;font-size:.9rem;font-weight:600;border:1px solid var(--navy);transition:all .18s}
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:var(--navy-soft);border-color:var(--navy-soft)}
+  .btn-ghost{color:var(--navy);background:transparent}
+  .btn-ghost:hover{background:var(--chip)}
+  .btn-icon{padding:11px 13px;color:var(--navy)}
+  .btn-icon:hover{background:var(--chip)}
+  .photo-frame{position:relative;flex-shrink:0}
+  .photo-frame img{width:230px;height:230px;object-fit:cover;border-radius:10px;display:block;position:relative;z-index:1;box-shadow:var(--shadow)}
+  .photo-frame::after{content:'';position:absolute;inset:0;transform:translate(14px,14px);border:2px solid var(--navy);border-radius:10px;z-index:0}
+
+  /* Sections */
+  section{padding:64px 0}
+  .sec-head{margin-bottom:36px}
+  .sec-head h2{font-size:1.7rem;color:var(--navy);margin-bottom:10px}
+  .sec-head .bar{width:52px;height:3px;background:var(--navy)}
+  .alt{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:start}
+  .about-grid p{color:#33414f;margin-bottom:14px}
+  .facts{display:flex;flex-direction:column;gap:14px}
+  .fact{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--navy);border-radius:8px;padding:14px 18px;box-shadow:var(--shadow)}
+  .alt .fact{background:var(--page)}
+  .fact b{display:block;font-size:1.05rem;color:var(--navy)}
+  .fact span{font-size:.85rem;color:var(--muted)}
+
+  /* Timeline */
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--border)}
+  .titem{position:relative;padding-bottom:40px}
+  .titem:last-child{padding-bottom:0}
+  .titem::before{content:'';position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--navy);border:3px solid var(--page)}
+  .alt .titem::before{border-color:var(--card)}
+  .tdate{font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--navy-soft);font-weight:700;margin-bottom:4px}
+  .titem h3{font-size:1.15rem;color:var(--ink);margin-bottom:2px}
+  .twhere{font-size:.92rem;color:var(--muted);font-style:italic;margin-bottom:10px}
+  .titem ul{list-style:none}
+  .titem li{position:relative;padding-left:18px;color:#33414f;font-size:.94rem;margin-bottom:5px}
+  .titem li::before{content:'—';position:absolute;left:0;color:var(--navy-soft)}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--navy);background:var(--chip);border:1px solid var(--border);border-radius:20px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px 24px;box-shadow:var(--shadow)}
+  .skill-card h3{font-size:1.02rem;color:var(--navy);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.83rem;background:var(--chip);border:1px solid var(--border);color:#33414f;border-radius:6px;padding:5px 11px}
+
+  /* Projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .proj{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:10px;padding:24px;box-shadow:var(--shadow);transition:transform .18s, box-shadow .18s}
+  .proj:hover{transform:translateY(-3px);box-shadow:0 4px 8px rgba(22,50,79,.08),0 16px 32px rgba(22,50,79,.1)}
+  .proj h3{font-size:1.08rem;color:var(--navy);margin-bottom:4px}
+  .pwhere{font-size:.8rem;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px}
+  .proj p{font-size:.93rem;color:#33414f;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px}
+  .tag{font-size:.75rem;font-weight:600;color:var(--navy-soft);background:var(--chip);border-radius:20px;padding:3px 11px}
+
+  /* Soft skills + languages */
+  .soft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:48px}
+  .soft{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:24px;box-shadow:var(--shadow);text-align:center}
+  .soft .ic{width:44px;height:44px;border-radius:50%;background:var(--chip);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--navy)}
+  .soft h3{font-size:1rem;color:var(--navy);margin-bottom:8px}
+  .soft p{font-size:.87rem;color:var(--muted)}
+  .extra-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .extra{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px 24px;box-shadow:var(--shadow)}
+  .extra h3{font-size:1rem;color:var(--navy);margin-bottom:12px}
+  .lang-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:.92rem}
+  .lang-row:last-child{border-bottom:0}
+  .lang-row .lvl{color:var(--muted);font-size:.85rem}
+
+  /* Contact / footer */
+  .contact{background:var(--navy);color:#fff;text-align:center;padding:72px 0}
+  .contact h2{font-size:1.8rem;margin-bottom:12px}
+  .contact p{color:#b9c8d8;max-width:520px;margin:0 auto 28px}
+  .contact .btn{border-color:#fff}
+  .contact .btn-primary{background:#fff;color:var(--navy)}
+  .contact .btn-primary:hover{background:#e8eef4;border-color:#e8eef4}
+  .contact .btn-ghost{color:#fff}
+  .contact .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .contact .mail{display:block;margin-top:22px;color:#b9c8d8;font-size:.9rem}
+  .contact .mail a{color:#fff;text-decoration:underline}
+  footer{background:#0f2338;color:#8fa3b8;text-align:center;font-size:.8rem;padding:20px 0}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease}
+  .reveal.on{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+  @media (max-width: 860px){
+    .nav-links a{display:none}
+    .hero-in{flex-direction:column-reverse;text-align:center;gap:32px;padding:48px 0}
+    .hero h1{font-size:2.2rem}
+    .hero .sub{margin-left:auto;margin-right:auto}
+    .btns{justify-content:center}
+    .photo-frame img{width:180px;height:180px}
+    .about-grid,.skills-grid,.proj-grid,.soft-grid,.extra-grid{grid-template-columns:1fr;gap:16px}
+    section{padding:48px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Romain <span>Figaroli</span></div>
+    <nav class="nav-links">
+      <a href="#apropos"><span class="fr">À propos</span><span class="en">About</span></a>
+      <a href="#experience"><span class="fr">Expérience</span><span class="en">Experience</span></a>
+      <a href="#formation"><span class="fr">Formation</span><span class="en">Education</span></a>
+      <a href="#competences"><span class="fr">Compétences</span><span class="en">Skills</span></a>
+      <a href="#projets"><span class="fr">Projets</span><span class="en">Projects</span></a>
+      <a href="#contact">Contact</a>
+      <div class="lang">
+        <button id="btn-fr" class="active" onclick="setLang('fr')">FR</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt">
+      <div class="kicker"><span class="fr">Cybersécurité · Cloud · Systèmes &amp; Réseaux</span><span class="en">Cybersecurity · Cloud · Systems &amp; Networks</span></div>
+      <h1>Romain Figaroli</h1>
+      <div class="role"><span class="fr">Alternant MSc Cybersécurité — ESTIAM</span><span class="en">Cybersecurity MSc Apprentice — ESTIAM</span></div>
+      <p class="sub"><span class="fr">HelpDesk &amp; Access Management chez Intesa Sanpaolo Servitia. Spécialisé en gestion des identités et des accès, administration système &amp; réseau et cloud.</span><span class="en">HelpDesk &amp; Access Management at Intesa Sanpaolo Servitia. Focused on identity &amp; access management, system &amp; network administration and cloud.</span></p>
+      <div class="loc">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Metz, France
+      </div>
+      <div class="btns">
+        <a class="btn btn-primary" href="mailto:romain.figaroli@gmail.com"><span class="fr">Me contacter</span><span class="en">Contact me</span></a>
+        <a class="btn btn-ghost" href="CV_Romain_FIGAROLI.pdf" download>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="fr">Télécharger mon CV</span><span class="en">Download my resume</span>
+        </a>
+        <a class="btn btn-ghost btn-icon" href="https://www.linkedin.com/in/romain-figaroli/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-icon" href="https://github.com/RomF57" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.53-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.68 5.38-5.24 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="photo-frame"><img src="data:image/jpeg;base64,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" alt="Romain Figaroli"></div>
+  </div>
+</div>
+
+<section id="apropos">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span class="fr">À propos</span><span class="en">About me</span></h2>
+      <div class="bar"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p><span class="fr">Passionné d'informatique depuis le lycée, j'ai construit mon parcours autour de l'infrastructure et de la sécurité : du support utilisateur à la gestion des identités et des accès, en passant par l'administration système et réseau.</span><span class="en">Passionate about IT since high school, I have built my path around infrastructure and security: from user support to identity &amp; access management, through system and network administration.</span></p>
+        <p><span class="fr">Aujourd'hui alternant chez Intesa Sanpaolo Servitia — 4 jours par semaine en entreprise — j'interviens au sein du service HelpDesk / Access Management : gestion des accès et de la sécurité (RBAC, PAM), MDM avec Microsoft Intune et support de niveau 2, dans un environnement bancaire exigeant.</span><span class="en">Currently an apprentice at Intesa Sanpaolo Servitia — 4 days a week in the company — I work in the HelpDesk / Access Management team: access management and security (RBAC, PAM), MDM with Microsoft Intune and level-2 support, in a demanding banking environment.</span></p>
+        <p><span class="fr">En parallèle, je prépare un MSc Cybersécurité, Cloud, Systèmes &amp; Réseaux à l'ESTIAM (promotion 2027), avec l'objectif de devenir un expert de la sécurité des infrastructures.</span><span class="en">In parallel, I am pursuing an MSc in Cybersecurity, Cloud, Systems &amp; Networks at ESTIAM (class of 2027), with the goal of becoming an infrastructure security expert.</span></p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b><span class="fr">Alternant depuis 2024</span><span class="en">Apprentice since 2024</span></b><span><span class="fr">Intesa Sanpaolo Servitia — groupe bancaire international</span><span class="en">Intesa Sanpaolo Servitia — international banking group</span></span></div>
+        <div class="fact"><b><span class="fr">26 semaines de stage</span><span class="en">26 weeks of internships</span></b><span><span class="fr">en services informatiques avant l'alternance</span><span class="en">in IT departments before the apprenticeship</span></span></div>
+        <div class="fact"><b>MSc 2027</b><span><span class="fr">Cybersécurité, Cloud, Systèmes &amp; Réseaux — ESTIAM</span><span class="en">Cybersecurity, Cloud, Systems &amp; Networks — ESTIAM</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span class="fr">Expérience professionnelle</span><span class="en">Professional experience</span></h2>
+      <div class="bar"></div>
+    </div>
+    <div class="timeline">
+      <div class="titem">
+        <div class="tdate"><span class="fr">Depuis 2024</span><span class="en">Since 2024</span><span class="badge"><span class="fr">Alternance</span><span class="en">Apprenticeship</span></span></div>
+        <h3>Intesa Sanpaolo Servitia</h3>
+        <div class="twhere"><span class="fr">Alternant — Service HelpDesk / Access Management</span><span class="en">Apprentice — HelpDesk / Access Management team</span></div>
+        <ul>
+          <li><span class="fr">Support utilisateurs de niveau 2 (Helpdesk N2)</span><span class="en">Level-2 user support (Helpdesk L2)</span></li>
+          <li><span class="fr">Gestion de flotte mobile (MDM) avec Microsoft Intune</span><span class="en">Mobile device management (MDM) with Microsoft Intune</span></li>
+          <li><span class="fr">Gestion des accès &amp; sécurité : RBAC, PAM</span><span class="en">Access management &amp; security: RBAC, PAM</span></li>
+          <li><span class="fr">Contrôles et revues d'accès périodiques</span><span class="en">Periodic access controls and reviews</span></li>
+          <li><span class="fr">Participation à la stratégie RBAC (Role-Based Access Control)</span><span class="en">Contribution to the RBAC strategy (Role-Based Access Control)</span></li>
+        </ul>
+      </div>
+      <div class="titem">
+        <div class="tdate">2021 – 2024<span class="badge"><span class="fr">Stages · 19 semaines</span><span class="en">Internships · 19 weeks</span></span></div>
+        <h3>Institution Jean-Baptiste De La Salle</h3>
+        <div class="twhere"><span class="fr">Stagiaire — Service informatique</span><span class="en">Intern — IT department</span></div>
+        <ul>
+          <li><span class="fr">Support utilisateurs (helpdesk) et déploiements applicatifs</span><span class="en">User support (helpdesk) and application deployments</span></li>
+          <li><span class="fr">Conduite d'un projet interne au sein de l'établissement</span><span class="en">Led an internal project within the school</span></li>
+          <li><span class="fr">Initiation à la téléphonie IP et mise en place de matériels actifs</span><span class="en">Introduction to IP telephony and deployment of network devices</span></li>
+          <li><span class="fr">Sécurité réseau : instauration de règles sur un pare-feu</span><span class="en">Network security: firewall rule configuration</span></li>
+        </ul>
+      </div>
+      <div class="titem">
+        <div class="tdate">2019 – 2021<span class="badge"><span class="fr">Stages · 7 semaines</span><span class="en">Internships · 7 weeks</span></span></div>
+        <h3>Hôpital Robert Schuman</h3>
+        <div class="twhere"><span class="fr">Stagiaire — Service informatique</span><span class="en">Intern — IT department</span></div>
+        <ul>
+          <li><span class="fr">Dépannage informatique et gestion du ticketing</span><span class="en">IT troubleshooting and ticket management</span></li>
+          <li><span class="fr">Configuration de postes et installation via PXE</span><span class="en">Workstation setup and PXE-based deployment</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span class="fr">Formation</span><span class="en">Education</span></h2>
+      <div class="bar"></div>
+    </div>
+    <div class="timeline">
+      <div class="titem">
+        <div class="tdate">2025 – 2027<span class="badge"><span class="fr">En cours</span><span class="en">Ongoing</span></span></div>
+        <h3><span class="fr">MSc Cybersécurité, Cloud, Systèmes &amp; Réseaux</span><span class="en">MSc Cybersecurity, Cloud, Systems &amp; Networks</span></h3>
+        <div class="twhere">ESTIAM, Metz</div>
+        <ul>
+          <li><span class="fr">Architectures systèmes &amp; réseaux, DevOps, téléphonie sur IP</span><span class="en">Systems &amp; network architectures, DevOps, telephony over IP</span></li>
+          <li><span class="fr">Conteneurs &amp; administration cloud, VMware Cloud on AWS</span><span class="en">Containers &amp; cloud administration, VMware Cloud on AWS</span></li>
+          <li><span class="fr">Pentesting, administration Linux avancée &amp; virtualisation</span><span class="en">Pentesting, advanced Linux administration &amp; virtualization</span></li>
+        </ul>
+      </div>
+      <div class="titem">
+        <div class="tdate">2024 – 2025</div>
+        <h3><span class="fr">Bachelor Administrateur des Systèmes d'Information</span><span class="en">Bachelor's degree in Information Systems Administration</span></h3>
+        <div class="twhere">ESTIAM, Metz</div>
+        <ul>
+          <li><span class="fr">Spécialisation Cyber Security, Cloud System &amp; Network</span><span class="en">Major in Cyber Security, Cloud System &amp; Network</span></li>
+          <li><span class="fr">Cursus Cisco CCNA — travail en mode projet</span><span class="en">Cisco CCNA curriculum — project-based work</span></li>
+        </ul>
+      </div>
+      <div class="titem">
+        <div class="tdate">2022 – 2024</div>
+        <h3><span class="fr">BTS Services Informatiques aux Organisations — option SISR</span><span class="en">Advanced technician diploma (BTS) in IT Services — SISR track</span></h3>
+        <div class="twhere"><span class="fr">Lycée Robert Schuman, Metz</span><span class="en">Lycée Robert Schuman, Metz</span></div>
+        <ul>
+          <li><span class="fr">Spécialisation Solutions d'Infrastructure, Système et Réseau</span><span class="en">Major in Infrastructure, System &amp; Network Solutions</span></li>
+        </ul>
+      </div>
+      <div class="titem">
+        <div class="tdate">2019 – 2022<span class="badge"><span class="fr">Mention Bien</span><span class="en">With honours</span></span></div>
+        <h3><span class="fr">Bac professionnel Systèmes Numériques — option RISC</span><span class="en">Vocational baccalaureate in Digital Systems — RISC track</span></h3>
+        <div class="twhere"><span class="fr">Lycée Louis de Cormontaigne, Metz</span><span class="en">Lycée Louis de Cormontaigne, Metz</span></div>
+        <ul>
+          <li><span class="fr">Réseaux informatiques et systèmes communicants</span><span class="en">Computer networks and communicating systems</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences" class="alt">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span class="fr">Compétences techniques</span><span class="en">Technical skills</span></h2>
+      <div class="bar"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3><span class="fr">Identité &amp; accès</span><span class="en">Identity &amp; access</span></h3>
+        <div class="chips">
+          <span class="chip">Active Directory</span><span class="chip">Microsoft Entra ID</span><span class="chip">Intune (MDM)</span><span class="chip">RBAC</span><span class="chip">PAM</span><span class="chip"><span class="fr">Revues d'accès</span><span class="en">Access reviews</span></span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="fr">Systèmes &amp; réseaux</span><span class="en">Systems &amp; networks</span></h3>
+        <div class="chips">
+          <span class="chip">Windows</span><span class="chip">DNS · DHCP · GPO</span><span class="chip"><span class="fr">Matériels actifs</span><span class="en">Network devices</span></span><span class="chip">IPS</span><span class="chip"><span class="fr">Téléphonie IP</span><span class="en">IP telephony</span></span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="fr">Cloud &amp; virtualisation</span><span class="en">Cloud &amp; virtualization</span></h3>
+        <div class="chips">
+          <span class="chip">Microsoft Azure</span><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">VMware</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3><span class="fr">Sécurité &amp; outils</span><span class="en">Security &amp; tools</span></h3>
+        <div class="chips">
+          <span class="chip"><span class="fr">Sécurité réseau · pare-feu</span><span class="en">Network security · firewall</span></span><span class="chip">Pentest</span><span class="chip">GLPI</span><span class="chip">HTML · PHP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span class="fr">Projets &amp; réalisations</span><span class="en">Projects &amp; achievements</span></h2>
+      <div class="bar"></div>
+    </div>
+    <div class="proj-grid">
+      <div class="proj">
+        <h3><span class="fr">Stratégie RBAC en environnement bancaire</span><span class="en">RBAC strategy in a banking environment</span></h3>
+        <div class="pwhere">Intesa Sanpaolo Servitia</div>
+        <p><span class="fr">Participation à la définition et à l'application d'une stratégie RBAC : attribution des droits par rôle, contrôles et revues d'accès périodiques, gestion des comptes à privilèges (PAM), dans un contexte aux fortes exigences de conformité.</span><span class="en">Contributed to defining and applying an RBAC strategy: role-based rights assignment, periodic access controls and reviews, privileged account management (PAM), in a context with strong compliance requirements.</span></p>
+        <div class="tags"><span class="tag">RBAC</span><span class="tag">PAM</span><span class="tag"><span class="fr">Conformité</span><span class="en">Compliance</span></span></div>
+      </div>
+      <div class="proj">
+        <h3><span class="fr">Gestion de flotte mobile avec Intune</span><span class="en">Mobile fleet management with Intune</span></h3>
+        <div class="pwhere">Intesa Sanpaolo Servitia</div>
+        <p><span class="fr">Administration du MDM Microsoft Intune : enrôlement des terminaux, politiques de sécurité et de conformité, intégration avec Microsoft Entra ID.</span><span class="en">Administration of Microsoft Intune MDM: device enrollment, security and compliance policies, integration with Microsoft Entra ID.</span></p>
+        <div class="tags"><span class="tag">Intune</span><span class="tag">MDM</span><span class="tag">Entra ID</span></div>
+      </div>
+      <div class="proj">
+        <h3><span class="fr">Sécurisation du réseau d'un établissement scolaire</span><span class="en">Securing a school's network</span></h3>
+        <div class="pwhere">Institution J-B De La Salle</div>
+        <p><span class="fr">Mise en place de matériels actifs, instauration de règles de filtrage sur le pare-feu et initiation à la téléphonie IP, dans le cadre d'un projet mené au sein de l'établissement.</span><span class="en">Deployed network devices, configured firewall filtering rules and got hands-on with IP telephony, as part of a project led within the school.</span></p>
+        <div class="tags"><span class="tag"><span class="fr">Pare-feu</span><span class="en">Firewall</span></span><span class="tag"><span class="fr">Réseau</span><span class="en">Network</span></span><span class="tag">ToIP</span></div>
+      </div>
+      <div class="proj">
+        <h3><span class="fr">Déploiement automatisé de postes (PXE)</span><span class="en">Automated workstation deployment (PXE)</span></h3>
+        <div class="pwhere">Hôpital Robert Schuman</div>
+        <p><span class="fr">Configuration et masterisation de postes de travail via installation réseau PXE en environnement hospitalier ; gestion des demandes et incidents via un outil de ticketing.</span><span class="en">Configured and imaged workstations through PXE network installation in a hospital environment; handled requests and incidents through a ticketing tool.</span></p>
+        <div class="tags"><span class="tag">PXE</span><span class="tag"><span class="fr">Déploiement</span><span class="en">Deployment</span></span><span class="tag">GLPI</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="atouts" class="alt">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <h2><span class="fr">Savoir-être</span><span class="en">Soft skills</span></h2>
+      <div class="bar"></div>
+    </div>
+    <div class="soft-grid">
+      <div class="soft">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3><span class="fr">Rigueur &amp; organisation</span><span class="en">Rigour &amp; organisation</span></h3>
+        <p><span class="fr">Habitué aux procédures du secteur bancaire : revues d'accès, traçabilité, conformité.</span><span class="en">Used to banking-sector procedures: access reviews, traceability, compliance.</span></p>
+      </div>
+      <div class="soft">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3><span class="fr">Autonomie &amp; initiative</span><span class="en">Autonomy &amp; initiative</span></h3>
+        <p><span class="fr">Alternance 4 j/semaine menée en parallèle du MSc ; projets conduits en autonomie dès mes stages.</span><span class="en">4-day-a-week apprenticeship alongside the MSc; projects led autonomously since my internships.</span></p>
+      </div>
+      <div class="soft">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <h3><span class="fr">Curiosité &amp; veille techno</span><span class="en">Curiosity &amp; tech watch</span></h3>
+        <p><span class="fr">Veille active sur la cybersécurité et le cloud, expérimentation continue de nouvelles technologies.</span><span class="en">Active watch on cybersecurity and cloud, continuously experimenting with new technologies.</span></p>
+      </div>
+    </div>
+    <div class="extra-grid">
+      <div class="extra">
+        <h3><span class="fr">Langues</span><span class="en">Languages</span></h3>
+        <div class="lang-row"><span><span class="fr">Français</span><span class="en">French</span></span><span class="lvl"><span class="fr">Langue maternelle</span><span class="en">Native</span></span></div>
+        <div class="lang-row"><span><span class="fr">Anglais</span><span class="en">English</span></span><span class="lvl"><span class="fr">B1 — contexte professionnel</span><span class="en">B1 — professional context</span></span></div>
+      </div>
+      <div class="extra">
+        <h3><span class="fr">Centres d'intérêt</span><span class="en">Interests</span></h3>
+        <div class="chips" style="padding-top:4px">
+          <span class="chip"><span class="fr">Informatique &amp; nouvelles technos</span><span class="en">IT &amp; new tech</span></span>
+          <span class="chip">Sport</span>
+          <span class="chip"><span class="fr">Voyages</span><span class="en">Travel</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <div class="wrap">
+    <h2><span class="fr">Travaillons ensemble</span><span class="en">Let's work together</span></h2>
+    <p><span class="fr">Une opportunité, un projet, une question ? Je serai ravi d'échanger avec vous.</span><span class="en">An opportunity, a project, a question? I'd be glad to hear from you.</span></p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn btn-primary" href="mailto:romain.figaroli@gmail.com"><span class="fr">M'écrire un email</span><span class="en">Send me an email</span></a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/romain-figaroli/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/RomF57" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <span class="mail"><a href="mailto:romain.figaroli@gmail.com">romain.figaroli@gmail.com</a> · Metz, France</span>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">© 2026 Romain Figaroli — <span class="fr">Tous droits réservés</span><span class="en">All rights reserved</span></div>
+</footer>
+
+<script>
+  function setLang(l){
+    var root = document.documentElement;
+    root.classList.remove('fr','en');
+    root.classList.add(l);
+    root.lang = l;
+    document.getElementById('btn-fr').classList.toggle('active', l==='fr');
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    document.title = l==='fr' ? 'Romain Figaroli — Cybersécurité, Cloud, Systèmes & Réseaux' : 'Romain Figaroli — Cybersecurity, Cloud, Systems & Networks';
+  }
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target);} });
+  }, {threshold:.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+  setTimeout(function(){ document.querySelectorAll('.reveal:not(.on)').forEach(function(el){ el.classList.add('on'); }); }, 900);
+</script>
+</body>
+</html>
